@@ -1,0 +1,21 @@
+{
+  "name": "DubAI – Dubai Local Discovery",
+  "short_name": "DubAI",
+  "description": "Discover local shops in Dubai with real-time open/closed status",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0E1A",
+  "theme_color": "#0A0E1A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["navigation", "lifestyle", "travel"],
+  "lang": "en",
+  "dir": "ltr"
+}

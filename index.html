@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0E1A" />
+  <title>DubAI — Dubai Local Discovery</title>
+  <meta name="description" content="Discover local shops in Dubai with real-time open/closed status." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icon.svg" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash__mark">
+      <span class="wordmark">Dub<em>AI</em></span>
+      <span class="tagline">DUBAI&nbsp;&nbsp;LOCAL&nbsp;&nbsp;DISCOVERY</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="wordmark wordmark--sm">Dub<em>AI</em></span>
+      <span class="tagline tagline--sm">DUBAI LOCAL DISCOVERY</span>
+    </div>
+    <div class="topbar__loc" id="locBadge" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 5.5 7.1 11.4 7.4 11.7a1 1 0 0 0 1.2 0C12.9 21.4 20 15.5 20 10a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+      <span id="locText">Locating…</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="chips" role="tablist" aria-label="Categories">
+      <button class="chip chip--active" role="tab" aria-selected="true" data-cat="all">All</button>
+      <button class="chip" role="tab" data-cat="restaurant">Restaurants</button>
+      <button class="chip" role="tab" data-cat="cafe">Cafés</button>
+      <button class="chip" role="tab" data-cat="grocery">Grocery</button>
+      <button class="chip" role="tab" data-cat="pharmacy">Pharmacy</button>
+      <button class="chip" role="tab" data-cat="gym">Gym</button>
+    </div>
+
+    <label class="toggle">
+      <input type="checkbox" id="openNow" />
+      <span class="toggle__track" aria-hidden="true"></span>
+      <span class="toggle__label">
+        <strong id="openCount">0</strong>
+        <span>OPEN NOW</span>
+      </span>
+    </label>
+  </section>
+
+  <main id="results" class="grid" aria-live="polite"></main>
+
+  <template id="cardTpl">
+    <article class="card" tabindex="0">
+      <div class="card__top">
+        <span class="card__cat"></span>
+        <span class="card__status"><span class="dot"></span><span class="status-label"></span></span>
+      </div>
+      <h2 class="card__name"></h2>
+      <p class="card__addr"></p>
+      <p class="card__hours"></p>
+    </article>
+  </template>
+
+  <dialog id="shopModal" class="modal" aria-labelledby="modalName">
+    <button class="modal__close" aria-label="Close" data-close>×</button>
+    <div class="modal__head">
+      <span class="modal__cat" id="modalCat"></span>
+      <span class="modal__status" id="modalStatus"><span class="dot"></span><span></span></span>
+    </div>
+    <h2 id="modalName"></h2>
+    <ul class="modal__meta">
+      <li><span aria-hidden="true">📍</span><span id="modalAddr"></span></li>
+      <li><span aria-hidden="true">🕒</span><span id="modalHours"></span></li>
+      <li><span aria-hidden="true">📞</span><span id="modalPhone"></span></li>
+    </ul>
+    <a id="modalMap" class="btn btn--primary" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>
+    <a id="modalCall" class="btn btn--ghost">📞 Call Now</a>
+  </dialog>
+
+  <nav class="tabbar" aria-label="Primary">
+    <button class="tab tab--active" data-view="list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3z"/></svg>
+      <span>List</span>
+    </button>
+    <button class="tab" data-view="map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9A.5.5 0 0 0 3 5.38v15.13c0 .27.22.49.5.49l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.49a.5.5 0 0 0-.5-.49zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+      <span>Map</span>
+    </button>
+    <button class="tab" data-view="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79L19 20.49 20.49 19 15.5 14zM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="tab" data-view="saved">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+      <span>Saved</span>
+    </button>
+    <button class="tab" data-view="profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <div id="searchSheet" class="sheet" hidden>
+    <input id="searchInput" type="search" placeholder="Search shops, cuisines, areas…" autocomplete="off" />
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
